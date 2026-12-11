@@ -11,6 +11,8 @@ from .metrics import summarize
 from .neural import SCENARIOS
 from .session import run
 
+_DIGITS = {"targets_per_min": 1, "success_rate": 2, "bitrate_bps": 2}
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bcigym", description=__doc__)
@@ -23,8 +25,9 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--units", type=int, default=96)
     b.add_argument("--scenarios", nargs="+", default=list(SCENARIOS), choices=list(SCENARIOS))
     b.add_argument("--decoders", nargs="+", default=list(RECIPES), choices=list(RECIPES))
-    b.add_argument("--metric", default="targets_per_min",
-                   choices=["targets_per_min", "success_rate", "bitrate_bps"])
+    b.add_argument("--metric", nargs="+", default=["targets_per_min"],
+                   choices=["targets_per_min", "success_rate", "bitrate_bps"],
+                   help="one or more; all are computed in the same run")
     b.add_argument("--markdown", action="store_true")
 
     d = sub.add_parser("demo", help="calibrate one decoder and use it for a minute")
@@ -42,9 +45,11 @@ def main(argv: list[str] | None = None) -> int:
             score_last_minutes=min(2.0, args.minutes),
             n_units=args.units,
         )
-        print(f"{args.metric} in the last {min(2.0, args.minutes):g} of {args.minutes:g} "
-              f"minutes, mean of {args.subjects} subjects")
-        print(format_table(board, args.metric, markdown=args.markdown))
+        for metric in args.metric:
+            print(f"{metric} in the last {min(2.0, args.minutes):g} of {args.minutes:g} "
+                  f"minutes, mean of {args.subjects} subjects")
+            print(format_table(board, metric, markdown=args.markdown, digits=_DIGITS[metric]))
+            print()
         return 0
 
     decoder = RECIPES[args.decoder](CursorBCIEnv(subject=args.subject))

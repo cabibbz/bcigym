@@ -17,7 +17,8 @@ decoder (your agent) ── cursor velocity ──▶ cursor ── seen, 120 ms
 *The same subject, the same targets, four minutes after units started dropping out (66 of 96 left). Left: a decoder calibrated once. Right: the same decoder retraining itself on the user's completed selections.*
 
 ```bash
-pip install bcigym
+git clone <this repository> && cd bcigym
+pip install .
 bcigym demo
 ```
 
@@ -45,7 +46,7 @@ obs, reward, terminated, truncated, info = env.step(env.action_space.sample())
 
 ## The benchmark
 
-`bcigym benchmark` calibrates each reference decoder on a stable block, uses it for five minutes while the population drifts, and scores minutes 4 and 5. Every decoder meets the same targets and the same drift. Targets per minute, mean of four simulated subjects:
+`bcigym benchmark` (add `--metric targets_per_min success_rate bitrate_bps` for all three scores) calibrates each reference decoder on a stable block, uses it for five minutes while the population drifts, and scores minutes 4 and 5. Every decoder meets the same targets and the same drift. Targets per minute, mean of four simulated subjects:
 
 | decoder | stable | baseline drift | tuning drift | unit loss | turnover | combined |
 |---|---:|---:|---:|---:|---:|---:|

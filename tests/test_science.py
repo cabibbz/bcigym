@@ -110,8 +110,10 @@ def test_benchmark_helpers_and_cli(capsys):
     assert main(["demo", "--decoder", "oracle (upper bound)"]) == 0
     assert "targets per minute" in capsys.readouterr().out
     assert main(["benchmark", "--subjects", "1", "--minutes", "0.5", "--scenarios", "stable",
-                 "--decoders", "linear", "--markdown"]) == 0
-    assert "| linear |" in capsys.readouterr().out
+                 "--decoders", "linear", "--markdown", "--metric", "targets_per_min",
+                 "success_rate"]) == 0
+    out = capsys.readouterr().out
+    assert out.count("| linear |") == 2 and "success_rate in the last" in out
 
 
 def test_metrics_on_known_trials():

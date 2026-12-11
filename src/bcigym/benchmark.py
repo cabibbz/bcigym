@@ -96,7 +96,9 @@ def leaderboard(
     }
 
 
-def format_table(board: dict, key: str = "targets_per_min", markdown: bool = False) -> str:
+def format_table(
+    board: dict, key: str = "targets_per_min", markdown: bool = False, digits: int = 1
+) -> str:
     """Render a leaderboard as text or as a Markdown table."""
     scenarios = list(next(iter(board.values())))
     width = max(len(n) for n in board)
@@ -105,10 +107,11 @@ def format_table(board: dict, key: str = "targets_per_min", markdown: bool = Fal
         lines.append("|---|" + "---:|" * len(scenarios))
         for name, row in board.items():
             lines.append(
-                f"| {name} | " + " | ".join(f"{row[s][key]:.1f}" for s in scenarios) + " |"
+                f"| {name} | " + " | ".join(f"{row[s][key]:.{digits}f}" for s in scenarios) + " |"
             )
         return "\n".join(lines)
     lines = [" " * width + " " + " ".join(f"{s:>15s}" for s in scenarios)]
     for name, row in board.items():
-        lines.append(f"{name:<{width}s} " + " ".join(f"{row[s][key]:15.1f}" for s in scenarios))
+        cells = " ".join(f"{row[s][key]:15.{digits}f}" for s in scenarios)
+        lines.append(f"{name:<{width}s} {cells}")
     return "\n".join(lines)
