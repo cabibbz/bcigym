@@ -26,3 +26,8 @@
      64 units: 1.11
     128 units: 1.24
     256 units: 1.30
+
+5. Self-recalibration on the random-target task (targets per minute, minutes 3-4)
+   stable    : fixed  28.0   self-recalibrating  27.2
+   unit_loss : fixed  16.5   self-recalibrating  24.8
+   combined  : fixed  13.8   self-recalibrating  24.5

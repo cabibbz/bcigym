@@ -78,8 +78,30 @@ def units() -> None:
         print(f"   {n_units:4d} units: {np.mean(vals):.2f}")
 
 
+def random_task(subjects: int = 3) -> None:
+    print("\n5. Self-recalibration on the random-target task (targets per minute, minutes 3-4)")
+    for scenario in ("stable", "unit_loss", "combined"):
+        scores: dict[str, list[float]] = {"fixed": [], "self-recalibrating": []}
+        for subject in range(subjects):
+            calibration = bg.calibration_block(
+                bg.CursorBCIEnv(subject=subject, task="random"), seed=1001
+            )
+            env = bg.CursorBCIEnv(subject=subject, task="random", scenario=scenario)
+            decoders = {
+                "fixed": bg.RidgeDecoder(),
+                "self-recalibrating": bg.RetrospectiveRecalibration(bg.RidgeDecoder()),
+            }
+            for name, decoder in decoders.items():
+                block = bg.run(env, decoder.fit(calibration), duration_s=240, seed=subject)
+                late = [t for t in block.trials if t["end_s"] > 120]
+                scores[name].append(60.0 * sum(t["success"] for t in late) / 120.0)
+        print(f"   {scenario:10s}: fixed {np.mean(scores['fixed']):5.1f}   "
+              f"self-recalibrating {np.mean(scores['self-recalibrating']):5.1f}")
+
+
 if __name__ == "__main__":
     refit_gain()
     offline_online()
     fitts()
     units()
+    random_task()
