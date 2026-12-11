@@ -17,7 +17,7 @@ decoder (your agent) ── cursor velocity ──▶ cursor ── seen, 120 ms
 *The same subject, the same targets, four minutes after units started dropping out (66 of 96 left). Left: a decoder calibrated once. Right: the same decoder retraining itself on the user's completed selections.*
 
 ```bash
-git clone <this repository> && cd bcigym
+git clone https://github.com/cabibbz/bcigym && cd bcigym
 pip install .
 bcigym demo
 ```
