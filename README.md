@@ -12,7 +12,7 @@ decoder (your agent) ── cursor velocity ──▶ cursor ── seen, 120 ms
         └──────────── spike counts of 96 units ◀── intended velocity ◀───────────┘
 ```
 
-![A fixed decoder and a self-recalibrating one after four minutes of unit loss](docs/img/drift.gif)
+![A fixed decoder and a self-recalibrating one after four minutes of unit loss](https://raw.githubusercontent.com/cabibbz/bcigym/main/docs/img/drift.gif)
 
 *The same subject, the same targets, four minutes after units started dropping out (66 of 96 left). Left: a decoder calibrated once. Right: the same decoder retraining itself on the user's completed selections.*
 

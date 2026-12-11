@@ -20,6 +20,11 @@ classifiers = [
 ]
 dependencies = ["numpy>=1.23", "gymnasium>=0.29"]
 
+[project.urls]
+Homepage = "https://github.com/cabibbz/bcigym"
+Repository = "https://github.com/cabibbz/bcigym"
+Issues = "https://github.com/cabibbz/bcigym/issues"
+
 [project.optional-dependencies]
 plot = ["matplotlib>=3.5", "pillow>=9"]
 dev = ["pytest>=7", "ruff>=0.4", "matplotlib>=3.5", "pillow>=9"]
