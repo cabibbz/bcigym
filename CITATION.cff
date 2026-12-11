@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it."
+title: "bcigym: closed-loop brain-computer interface simulation for Gymnasium"
+type: software
+version: 0.1.0
+date-released: 2026-12-11
+license: MIT
+authors:
+  - name: "bcigym contributors"
+keywords:
+  - brain-computer interface
+  - neural decoding
+  - closed loop
+  - gymnasium

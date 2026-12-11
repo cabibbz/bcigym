@@ -1,0 +1,28 @@
+1. Closed-loop refit of the Kalman filter (targets per minute)
+   subject 0: Kalman  21.5   ReFIT  29.5   +37 %
+   subject 1: Kalman  20.8   ReFIT  29.5   +42 %
+   subject 2: Kalman  19.5   ReFIT  28.8   +47 %
+   subject 3: Kalman  20.2   ReFIT  30.2   +49 %
+   subject 4: Kalman  21.2   ReFIT  31.5   +48 %
+   subject 5: Kalman  21.8   ReFIT  29.8   +37 %
+   subject 6: Kalman  20.8   ReFIT  30.0   +45 %
+   subject 7: Kalman  19.8   ReFIT  28.2   +43 %
+   better in 8 of 8, mean +44 %
+
+2. Smoothing of the linear decoder: offline fit against online use
+     50 ms: offline R2 0.66   online  32.2 targets per minute
+    100 ms: offline R2 0.78   online  35.1 targets per minute
+    200 ms: offline R2 0.79   online  30.9 targets per minute
+    400 ms: offline R2 0.61   online  19.8 targets per minute
+
+3. Fitts' law: movement time against index of difficulty, 12 conditions
+   linear      : time = -0.78 s + 1.17 s/bit x ID,  r2 = 0.84
+   ReFIT Kalman: time = -0.36 s + 0.95 s/bit x ID,  r2 = 0.93
+
+4. Number of units (linear decoder, bits per second, 3 subjects)
+      8 units: 0.45
+     16 units: 0.70
+     32 units: 0.94
+     64 units: 1.11
+    128 units: 1.24
+    256 units: 1.30

@@ -1,0 +1,9 @@
+targets_per_min in the last 2 of 5 minutes, mean of 4 subjects
+                                     stable  baseline_drift    tuning_drift       unit_loss        turnover        combined
+population vector                      23.9            10.5            17.2             9.2             5.8             9.0
+Kalman                                 21.2            18.9            20.2            15.1            18.9            11.9
+ReFIT Kalman                           30.1            25.2            21.5            10.4            20.1            13.8
+linear                                 36.0            26.9            26.4            14.2            21.8            13.6
+linear + baseline tracking             36.5            26.0            25.1            15.4            21.4            13.1
+linear + self-recalibration            34.5            33.0            33.2            31.1            32.4            32.1
+oracle (upper bound)                   38.4            38.5            38.6            38.5            38.5            38.6
